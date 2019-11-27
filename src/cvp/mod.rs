@@ -11,6 +11,8 @@
 // along with this software.
 // If not, see <https://opensource.org/licenses/MIT>.
 
+pub mod data;
 pub mod multimsg;
 
+pub use data::*;
 pub use multimsg::*;
