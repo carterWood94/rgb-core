@@ -14,4 +14,6 @@
 
 //! Common data types, structures and functions for LNPBPs
 
-pub mod raw_representable;
+pub mod traits;
+
+pub use traits::*;
