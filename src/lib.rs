@@ -18,6 +18,7 @@ extern crate hex;
 #[macro_use]
 pub mod common;
 pub mod cmt;
+pub mod seals;
 //pub mod cvp;
 pub mod state;
 
