@@ -15,6 +15,7 @@
 //! Common data types, structures and functions for LNPBPs
 
 #[macro_use]
+pub mod macros;
 pub mod traits;
 pub mod types;
 
