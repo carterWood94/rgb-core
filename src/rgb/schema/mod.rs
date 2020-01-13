@@ -15,6 +15,7 @@
 pub mod types;
 pub mod field;
 pub mod transition;
+pub mod script;
 pub mod schema;
 
 pub use types::*;
