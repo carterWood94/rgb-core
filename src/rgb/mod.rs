@@ -14,8 +14,8 @@
 
 pub mod schema;
 pub mod schemata;
-pub mod transition;
+pub mod state;
 
 pub use schema::*;
 pub use schemata::*;
-pub use transition::*;
+pub use state::*;
