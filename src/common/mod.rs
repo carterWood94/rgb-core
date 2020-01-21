@@ -16,10 +16,12 @@
 
 #[macro_use]
 pub mod macros;
-pub mod traits;
+pub mod as_slice;
+pub mod wrapper;
 pub mod types;
 pub mod merkle;
 
-pub use traits::*;
+pub use as_slice::*;
+pub use wrapper::*;
 pub use types::*;
 pub use merkle::*;
