@@ -21,10 +21,11 @@ pub mod tagged256;
 pub mod scripts;
 pub mod short_id;
 pub mod network;
-pub mod blind;
+mod seals;
 
 pub use scripts::*;
 pub use short_id::*;
+pub use seals::*;
 pub use network::Network;
 
 hash_newtype!(HashLock, sha256d::Hash, 32, doc="Hashed locks in HTLC");
