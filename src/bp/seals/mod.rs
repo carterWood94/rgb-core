@@ -12,7 +12,9 @@
 // If not, see <https://opensource.org/licenses/MIT>.
 
 mod tx_graph;
-mod txout_seals;
+mod txout_seal;
+mod txout_witness;
 
-pub use tx_graph::{TxGraph, SpendingStatus};
-pub use txout_seals::TxoutSeal;
+pub use tx_graph::{SpendingStatus, TxGraph};
+pub use txout_seal::TxoutSeal;
+pub use txout_witness::*;
