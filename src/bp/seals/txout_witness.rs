@@ -11,10 +11,9 @@
 // along with this software.
 // If not, see <https://opensource.org/licenses/MIT>.
 
-use crate::bp::dbc::Proof;
-use bitcoin::Transaction;
+use crate::bp::dbc::{Proof, TxCommitment};
 
 pub struct Witness(pub InnerWitness, pub OuterWitness);
 
-pub type InnerWitness = Transaction;
+pub type InnerWitness = TxCommitment;
 pub type OuterWitness = Proof;
