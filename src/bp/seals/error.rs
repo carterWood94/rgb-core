@@ -18,7 +18,6 @@ use crate::bp::dbc;
 pub enum Error {
     InvalidSealDefinition,
     SpentTxout,
-    #[derive_from]
     MediumAccessError,
     CommitmentError(dbc::Error),
     ResolverError,
