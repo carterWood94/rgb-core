@@ -11,14 +11,18 @@
 // along with this software.
 // If not, see <https://opensource.org/licenses/MIT>.
 
-pub mod types;
-/*pub mod field;
-pub mod transition;
+//mod error;
+mod field;
+mod types;
+/*pub mod transition;
 pub mod script;
 pub mod schema;
+*/
 
-pub use types::*;
+//pub use error::Error;
 pub use field::*;
-pub use transition::*;
+pub use types::*;
+
+/*pub use transition::*;
 pub use schema::*;
 */
