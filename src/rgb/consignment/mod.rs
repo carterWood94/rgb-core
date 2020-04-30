@@ -11,6 +11,8 @@
 // along with this software.
 // If not, see <https://opensource.org/licenses/MIT>.
 
+use super::{Anchor, Genesis, Transition};
+
 pub struct Consignment {
     pub genesis: Genesis,
     pub transitions: Vec<Transition>,
