@@ -11,14 +11,14 @@
 // along with this software.
 // If not, see <https://opensource.org/licenses/MIT>.
 
-///! Module that systematizes all Lightning network-related APIs from the
-///! `lightning` library into layered & modular design
-mod peer;
+//! Module that systematizes all Lightning network-related APIs from the
+//! `lightning` library into layered & modular design
+
+pub mod application;
 pub mod presentation;
 mod session;
 pub mod transport;
 
-pub use peer::*;
 pub use session::{ConnectionError, NodeAddr};
 
 pub use lightning::ln::LN_MAX_MSG_LEN as LNP_MSG_MAX_LEN;
