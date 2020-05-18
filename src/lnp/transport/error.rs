@@ -11,4 +11,9 @@
 // along with this software.
 // If not, see <https://opensource.org/licenses/MIT>.
 
-pub enum Error {}
+#[derive(Clone, PartialEq, Eq, Hash, Debug, Display, Error, From)]
+#[display_from(Debug)]
+pub enum Error {
+    #[derive_from(zmq::Error, std::io::Error)]
+    SocketError,
+}

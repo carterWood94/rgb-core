@@ -11,19 +11,18 @@
 // along with this software.
 // If not, see <https://opensource.org/licenses/MIT>.
 
-use super::{Error, Message};
-use core::convert::TryFrom;
+use super::{Error, Read, Write};
+use core::borrow::Borrow;
 
-impl Message {
-    pub fn read_zmq(socket: zmq::Socket) -> Result<Self, Error> {
-        Self::try_from(socker.recv_multipart(0)?.into_iter().flatten())
+impl Read for zmq::Socket {
+    fn read(&mut self) -> Result<Vec<u8>, Error> {
+        Ok(self.recv_bytes(0)?)
     }
 }
 
-impl TryFrom<Vec<u8>> for Message {
-    type Error = Error;
-
-    /// Converting binary data into LN message according to
-    /// and LNPBP-19
-    fn try_from(data: Vec<u8>) -> Result<Self, Self::Error> {}
+impl Write for zmq::Socket {
+    fn write(&mut self, data: impl Borrow<[u8]>) -> Result<usize, Error> {
+        self.send(data.borrow(), 0)?;
+        Ok(data.borrow().len())
+    }
 }
