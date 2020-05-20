@@ -21,6 +21,7 @@ pub(crate) mod convert;
 #[macro_use]
 mod wrapper;
 mod as_any;
+mod bipolar;
 pub mod internet;
 #[cfg(feature = "serde")]
 pub(crate) mod serde;
@@ -28,6 +29,7 @@ pub(crate) mod serde;
 mod service;
 
 pub use as_any::AsAny;
+pub use bipolar::Bipolar;
 #[cfg(feature = "node")]
 pub use service::{Service, TryService};
 pub use wrapper::Wrapper;
