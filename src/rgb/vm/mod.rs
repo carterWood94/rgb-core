@@ -10,3 +10,11 @@
 // You should have received a copy of the MIT License
 // along with this software.
 // If not, see <https://opensource.org/licenses/MIT>.
+
+mod embedded;
+mod simplicity;
+mod vm;
+
+pub use embedded::Embedded;
+pub use simplicity::Simplicity;
+pub use vm::VirtualMachine;
