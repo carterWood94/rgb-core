@@ -15,7 +15,7 @@ use std::collections::HashMap;
 
 use lnpbp::lnp::presentation::Encode;
 use lnpbp::lnp::rpc_connection::Api;
-use lnpbp::lnp::transport::zmqsocket::{ApiType, SocketLocator};
+use lnpbp::lnp::transport::zmqsocket;
 use lnpbp::lnp::{
     session, transport, CreateUnmarshaller, NoEncryption, Session, TypedEnum,
     Unmarshall, Unmarshaller,
@@ -23,11 +23,6 @@ use lnpbp::lnp::{
 
 use crate::node::TryService;
 use crate::rpc;
-
-pub enum EndpointCarrier {
-    Address(SocketLocator),
-    Socket(zmq::Socket),
-}
 
 pub struct RpcZmqServer<E, A, H>
 where
@@ -54,7 +49,7 @@ where
     H: rpc::Handler<E, Api = A>,
 {
     pub fn init(
-        endpoints: HashMap<E, EndpointCarrier>,
+        endpoints: HashMap<E, rpc::EndpointCarrier>,
         handler: H,
     ) -> Result<Self, transport::Error> {
         let mut sessions: HashMap<E, session::Raw<_, _>> = none!();
@@ -62,15 +57,18 @@ where
             sessions.insert(
                 service,
                 match endpoint {
-                    EndpointCarrier::Address(addr) => {
+                    rpc::EndpointCarrier::Address(addr) => {
                         session::Raw::with_zmq_unencrypted(
-                            ApiType::Server,
+                            zmqsocket::ApiType::Server,
                             &addr,
                             None,
                         )?
                     }
-                    EndpointCarrier::Socket(socket) => {
-                        session::Raw::from_pair_socket(socket)
+                    rpc::EndpointCarrier::Socket(socket) => {
+                        session::Raw::from_pair_socket(
+                            zmqsocket::ApiType::Server,
+                            socket,
+                        )
                     }
                 },
             );
